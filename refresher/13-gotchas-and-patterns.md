@@ -14,6 +14,23 @@
 - Deep recursion fails near 1000 calls (`RecursionError`). Use an iterative version or a stack for big inputs.
 - Shadowing built-ins: naming a variable `list`, `dict`, `str`, `sum`, `max` or `id` breaks the built-in later.
 
+## Which pattern is it?
+
+Before designing classes, spend 30 seconds matching the problem to a row. The algorithm decides the core, and your structure goes around it.
+
+| Hint in the problem | Pattern | Practice problem |
+|---|---|---|
+| "within the last N seconds", "at most K per window", "longest stretch under a budget" | **Sliding window**: a `deque` per key, or two pointers. Drop from the front, never look back. | window_shopping, key_card_alert, rate_limiter |
+| "gaps", "overlaps", "free time", "merge ranges" | **Sort by start, then walk with a cursor** (`free_from = max(free_from, end)`) | free_slots |
+| "if already X, ignore", login/logout, open/close | **Track current state** while walking events once: one variable per entity after grouping, or a dict keyed by entity in a single pass | session_totals |
+| "group by", "per user", "for each X" | **`defaultdict(list)`** or **`Counter`** | error_summary, invalid_transactions |
+| "duplicates count separately", "in input order" | **Track by index**, not value: an `id` field or a `[False] * n` list of flags | invalid_transactions |
+| "ties share a rank", "top K", "sort by A then B" | **Sort key tuple**: `key=lambda x: (-x.score, x.name)` | leaderboard, top_words |
+| "latest", "highest", "first among ties" | **`max(items, key=...)`**, which keeps the first among ties, so there's no need to sort | latest_versions |
+| "all or nothing", "reject the whole order" | **Check everything first, then apply** | warehouse_orders |
+| brackets, nesting, undo | **Stack**: a list with `append` and `pop` | matching_brackets |
+| custom comparison ("1.10" > "1.9") | **Key function that returns a tuple** of ints, padded to the same length | latest_versions |
+
 ## Patterns that come up often
 
 ```python
